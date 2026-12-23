@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Travel Guide</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand" href="./Final Page.html"><span class="brand-mark">TG</span><span>Travel Guide</span></a>
+    <p class="eyebrow">Good to see you again</p>
+    <h1>Come on in.</h1>
+    <p class="subtitle">Add your details to keep planning your trip.</p>
+    <form id="login-form" class="form-grid">
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" minlength="4" required>
+      </div>
+      <p id="form-message" class="form-message" role="alert"></p>
+      <button class="btn" type="submit">Login</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("form-message");
+      if (!name || password.length < 4) {
+        message.textContent = "We need your name and a password of at least 4 characters.";
+        return;
+      }
+      message.style.color = "#176b87";
+      message.textContent = "Login successful. Taking you to destinations...";
+      window.setTimeout(function () { window.location.href = "./page 1.html"; }, 500);
+    });
+  </script>
+</body>
+</html>

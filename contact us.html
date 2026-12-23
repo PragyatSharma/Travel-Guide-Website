@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Travel Guide</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./Final Page.html"><span class="brand-mark">TG</span><span>Travel Guide</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="./Final Page.html">Home</a></li>
+        <li><a href="./page 1.html">Destinations</a></li>
+        <li><a href="./about us .html">About</a></li>
+        <li><a class="active" href="./contact us.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow" style="color:#f4d8aa">Questions, ideas, or a friendly hello</p>
+      <h1>Tell us what you’re thinking.</h1>
+      <p>Planning can raise plenty of questions. Send us a note and we’ll do our best to point you in the right direction.</p>
+    </section>
+
+    <section class="content-panel">
+      <aside class="info-card">
+        <p class="card-tag">A real person is here to listen</p>
+        <h2>Reach out however feels easiest</h2>
+        <p><strong>Drop us a note</strong><br><a href="mailto:pragyatsharma131206@gmail.com">pragyatsharma131206@gmail.com</a></p>
+        <p><strong>Give us a call</strong><br><a href="tel:+911234509876">+91 12345 09876</a></p>
+        <p><strong>When we’re around</strong><br>Monday to Friday, 9 AM to 6 PM IST</p>
+        <p class="small-note">We usually reply within one working day.</p>
+      </aside>
+      <form id="contact-form" class="info-card form-grid">
+        <p class="card-tag">Write to us</p>
+        <h2>How can we help?</h2>
+        <div class="field">
+          <label for="contact-name">Your name</label>
+          <input id="contact-name" name="name" type="text" placeholder="What should we call you?" required>
+        </div>
+        <div class="field">
+          <label for="contact-email">Email address</label>
+          <input id="contact-email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="message">Tell us a little more</label>
+          <textarea id="message" name="message" placeholder="Where are you thinking of going, or what can we help you figure out?" required></textarea>
+        </div>
+        <p id="contact-status" class="form-message" role="status"></p>
+        <button class="btn" type="submit">Send my message</button>
+        <p class="small-note">Your details stay private and are only used to respond to you.</p>
+      </form>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>Travel well. Ask freely. We’re glad you’re here.</p>
+  </footer>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const status = document.getElementById("contact-status");
+      status.style.color = "#176b87";
+      const name = document.getElementById("contact-name").value.trim();
+      status.textContent = name
+        ? "Thanks, " + name + "! Your message is ready, and we’ll get back to you soon."
+        : "Thanks for reaching out! We’ll get back to you soon.";
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
